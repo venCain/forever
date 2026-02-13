@@ -1,0 +1,133 @@
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  text-align: center;
+  color: #fff;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* Background */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background:
+    linear-gradient(rgba(206, 97, 121, 0.6), rgba(180, 0, 40, 0.6)),
+    url("img/background.jpeg") no-repeat center center/cover;
+  z-index: -1;
+  background-position: center 20%;
+}
+
+/* Sections */
+section {
+  padding: 80px 20px;
+  background: rgba(0, 0, 0, 0.5);
+  margin: 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(5px);
+}
+
+h1, h2 {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2.5rem;
+}
+
+p {
+  max-width: 700px;
+  margin: auto;
+  font-size: 1.1rem;
+}
+
+button {
+  padding: 12px 30px;
+  margin: 15px;
+  border: none;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #ff4d6d;
+  color: white;
+  transition: 0.3s ease;
+}
+
+button:hover {
+  background-color: #ff1e4d;
+  transform: scale(1.1);
+}
+
+.hidden {
+  display: none;
+  margin-top: 20px;
+  font-size: 1.2rem;
+  color: #ffd1dc;
+}
+
+/* Slideshow */
+.slider {
+  position: relative;
+  max-width: 500px;
+  margin: 30px auto;
+}
+
+.slide {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 20px;
+  display: none;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.6);
+}
+
+.slide.active {
+  display: block;
+}
+
+/* Floating Hearts */
+.heart {
+  position: fixed;
+  bottom: -20px;             
+  width: 15px;
+  height: 15px;
+  background: #ff4d6d;
+  transform: rotate(45deg);
+  animation: floatUp 6s linear forwards;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 15px;
+  height: 15px;
+  background: #ff4d6d;
+  border-radius: 50%;
+}
+
+.heart::before {
+  top: -8px;
+  left: 0;
+}
+
+.heart::after {
+  left: -8px;
+  top: 0;
+}
+
+@keyframes floatUp {
+  0% {
+    bottom: -20px;
+    opacity: 1;
+  }
+  100% {
+    bottom: 100vh;
+    opacity: 0;
+  }
+}
+
